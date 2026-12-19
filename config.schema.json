@@ -1,0 +1,70 @@
+{
+  "schema": {
+    "groups": {
+      "people": {
+        "title": "Who do you want to track?",
+        "description": "Each person becomes a presence sensor. Their phone must be joined to your home Wi-Fi — no app or Bluetooth needed. Tap Scan next to Phone IP to find it on your network."
+      }
+    },
+    "type": "object",
+    "properties": {
+      "people": {
+        "title": "People",
+        "type": "array",
+        "group": "people",
+        "description": "Add one row per person. Give them the same name you use in the Bluetooth presence plugin and Doimus shows them as one person, not two.",
+        "add": "Add Person",
+        "items": {
+          "title": "Person",
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "required": true,
+              "placeholder": "e.g. Alex",
+              "description": "Shown as the sensor in Doimus."
+            },
+            "ip": {
+              "title": "Phone IP",
+              "type": "string",
+              "required": true,
+              "placeholder": "e.g. 192.168.1.42",
+              "description": "The address your phone has on your home Wi-Fi. Tap Scan to pick it from the devices found on your network — the device name shown there is usually your phone's name.",
+              "discover": {
+                "action": "scanLan",
+                "params": {},
+                "labelKey": "label",
+                "valueKey": "ip"
+              }
+            }
+          }
+        }
+      },
+      "probeInterval": {
+        "title": "Probe Interval (seconds)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 600,
+        "advanced": true,
+        "description": "How often each phone is checked."
+      },
+      "awayDelay": {
+        "title": "Away Delay (seconds)",
+        "type": "integer",
+        "default": 180,
+        "minimum": 60,
+        "maximum": 900,
+        "advanced": true,
+        "description": "How long a phone can stay unanswered before the person is marked away. Phones sleep and drop Wi-Fi briefly, so this should span several probes."
+      },
+      "debug": {
+        "title": "Debug Logging",
+        "type": "boolean",
+        "default": false,
+        "advanced": true
+      }
+    }
+  }
+}

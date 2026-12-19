@@ -1,0 +1,21 @@
+{
+  "name": "doimus-lan-presence",
+  "version": "0.1.0",
+  "description": "LAN-based home occupancy detection — probes phones on the home network to detect who's home",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-lan-presence.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-lan-presence/issues",
+  "homepage": "https://github.com/doimushome/doimus-lan-presence#readme"
+}
