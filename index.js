@@ -5,7 +5,6 @@ const {
   readArpTable,
   probeHost,
   detectSubnets,
-  ownSubnet,
   discoverSubnet,
 } = require("./lib/lan-probe");
 const { LanTracker } = require("./lib/lan-tracker");
@@ -117,13 +116,11 @@ function reverseDns(ip) {
 // name, e.g. "alexs-iphone.local").
 async function scanLan() {
   const budgetMs = 14000; // inside the hub's 20s action limit
-  const own = ownSubnet();
-  const prefixes = own ? [own, ...detectSubnets().filter((p) => p !== own)] : detectSubnets();
-
-  // First productive prefix is the connected LAN (host networking). Discovery
-  // is ARP-aware, so phones with no open ports are included, not just servers.
+  // detectSubnets() lists the host's own interfaces first, so the first
+  // productive prefix is the connected LAN (host networking). Discovery is
+  // ARP-aware, so phones with no open ports are included, not just servers.
   const found = new Map(); // ip -> {ip, mac}
-  for (const prefix of prefixes) {
+  for (const prefix of detectSubnets()) {
     const hosts = await discoverSubnet(prefix, { budgetMs });
     if (hosts.length === 0) continue;
     for (const h of hosts) {
