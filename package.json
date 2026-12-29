@@ -1,6 +1,6 @@
 {
   "name": "doimus-lan-presence",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LAN-based home occupancy detection — probes phones on the home network to detect who's home",
   "license": "MIT",
   "author": "Matteo Crippa",
